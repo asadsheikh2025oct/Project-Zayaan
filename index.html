@@ -1,0 +1,135 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zayaan | Calm Word Learning</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell" aria-live="polite">
+    <section id="welcome-screen" class="panel panel-active" aria-labelledby="app-title">
+      <p class="eyebrow">Zayaan</p>
+      <h1 id="app-title">Welcome</h1>
+      <p class="supporting-text">
+        A calm learning space with minimal sensory stimulation.
+      </p>
+      <button id="continue-button" class="primary-btn" type="button">Continue</button>
+    </section>
+
+    <section id="mode-screen" class="panel" aria-labelledby="mode-title" hidden>
+      <p class="eyebrow">Choose Mode</p>
+      <h2 id="mode-title">Select Learning Mode</h2>
+      <p class="supporting-text">Choose a mode and adjust settings before starting.</p>
+
+      <div class="mode-list" aria-label="Learning modes">
+        <article class="mode-card">
+          <h3 class="mode-name">Vocabulary</h3>
+          <p class="mode-description">View one object at a time and hear the word.</p>
+
+          <div class="settings-group" aria-label="Vocabulary settings">
+            <label class="setting-row" for="setting-vocab-age">
+              <span>Age band</span>
+              <select id="setting-vocab-age" class="setting-select">
+                <option value="2">Age 2</option>
+                <option value="3">Age 3</option>
+                <option value="4">Age 4</option>
+                <option value="5">Age 5</option>
+                <option value="6">Age 6</option>
+                <option value="7">Age 7</option>
+              </select>
+            </label>
+            <label class="setting-row" for="setting-vocab-audio">
+              <input id="setting-vocab-audio" type="checkbox" checked />
+              <span>Audio pronunciation</span>
+            </label>
+            <label class="setting-row" for="setting-vocab-sentence">
+              <input id="setting-vocab-sentence" type="checkbox" checked />
+              <span>Show support sentence</span>
+            </label>
+          </div>
+
+          <button id="mode-vocabulary-start" class="mode-start-btn" type="button">Start Vocabulary</button>
+        </article>
+
+        <article class="mode-card">
+          <h3 class="mode-name">Matching</h3>
+          <p class="mode-description">Find the correct object for the shown word.</p>
+
+          <div class="settings-group" aria-label="Matching settings">
+            <label class="setting-row" for="setting-matching-age">
+              <span>Age band</span>
+              <select id="setting-matching-age" class="setting-select">
+                <option value="2">Age 2</option>
+                <option value="3">Age 3</option>
+                <option value="4">Age 4</option>
+                <option value="5">Age 5</option>
+                <option value="6">Age 6</option>
+                <option value="7">Age 7</option>
+              </select>
+            </label>
+            <label class="setting-row" for="setting-matching-audio">
+              <input id="setting-matching-audio" type="checkbox" checked />
+              <span>Audio prompt</span>
+            </label>
+            <label class="setting-row" for="setting-matching-shuffle">
+              <input id="setting-matching-shuffle" type="checkbox" checked />
+              <span>Shuffle choices each round</span>
+            </label>
+            <label class="setting-row" for="setting-matching-autoread">
+              <input id="setting-matching-autoread" type="checkbox" checked />
+              <span>Auto read prompt</span>
+            </label>
+          </div>
+
+          <button id="mode-matching-start" class="mode-start-btn" type="button">Start Matching</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="vocabulary-screen" class="panel" aria-labelledby="word-label" hidden>
+      <header class="session-top">
+        <p id="progress-label" class="progress-label">Word 1 of 3</p>
+        <button id="back-to-modes-vocabulary" class="secondary-btn" type="button">Back to Mode Select</button>
+      </header>
+
+      <article id="word-card" class="word-card" tabindex="0" role="button" aria-label="Tap to hear word"></article>
+
+      <div class="word-meta">
+        <h2 id="word-label">Apple</h2>
+        <p id="reinforcement-label" class="reinforcement">This is an apple.</p>
+      </div>
+
+      <div class="controls">
+        <button id="listen-button" class="secondary-btn" type="button">Hear Word</button>
+        <button id="prev-button" class="secondary-btn" type="button">Previous</button>
+        <button id="next-button" class="primary-btn" type="button">Next</button>
+      </div>
+
+      <p id="feedback" class="feedback" aria-live="polite"></p>
+      <div id="dot-row" class="dot-row" aria-label="Progress"></div>
+    </section>
+
+    <section id="matching-screen" class="panel" aria-labelledby="matching-title" hidden>
+      <header class="session-top">
+        <p id="matching-progress" class="progress-label">Round 1</p>
+        <button id="back-to-modes-matching" class="secondary-btn" type="button">Back to Mode Select</button>
+      </header>
+
+      <h2 id="matching-title">Matching</h2>
+      <p id="matching-prompt" class="matching-prompt">Find: Apple</p>
+
+      <div class="controls matching-controls">
+        <button id="matching-hear-prompt" class="secondary-btn" type="button">Hear Prompt</button>
+        <button id="matching-next" class="primary-btn" type="button" disabled>Next Round</button>
+      </div>
+
+      <div id="matching-choices" class="choice-grid" aria-label="Matching choices"></div>
+      <p id="matching-feedback" class="feedback" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <script src="word-bank.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

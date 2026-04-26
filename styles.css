@@ -1,0 +1,362 @@
+﻿:root {
+  --bg-top: #f3efe7;
+  --bg-bottom: #e8eee3;
+  --panel: #fbfaf6;
+  --ink: #263226;
+  --muted: #5a6a5a;
+  --accent: #5d8164;
+  --accent-soft: #dbe8d7;
+  --surface-soft: #f2f6ed;
+  --focus: #2f5e3b;
+  --shadow: 0 14px 34px rgba(54, 74, 54, 0.12);
+  --radius-large: 22px;
+  --radius-medium: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(80% 60% at 10% 10%, #f7f4ed, transparent 65%),
+    radial-gradient(70% 70% at 90% 90%, #e2ebdd, transparent 60%),
+    linear-gradient(to bottom, var(--bg-top), var(--bg-bottom));
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.app-shell {
+  width: min(800px, 100%);
+}
+
+.panel {
+  background: var(--panel);
+  border-radius: var(--radius-large);
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(79, 109, 79, 0.12);
+  padding: clamp(18px, 3vw, 30px);
+}
+
+.panel:not(.panel-active) {
+  display: none;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+h1,
+h2,
+h3 {
+  margin: 10px 0 8px;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+}
+
+h2 {
+  font-size: clamp(1.7rem, 5vw, 2.2rem);
+  text-align: center;
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+.supporting-text,
+.reinforcement,
+.progress-label,
+.feedback,
+.mode-description,
+.matching-prompt {
+  color: var(--muted);
+}
+
+.supporting-text {
+  max-width: 48ch;
+  font-size: 1.08rem;
+  line-height: 1.55;
+  margin-bottom: 20px;
+}
+
+.primary-btn,
+.secondary-btn,
+.mode-start-btn {
+  appearance: none;
+  border: none;
+  border-radius: 999px;
+  min-height: 50px;
+  min-width: 130px;
+  padding: 10px 18px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.primary-btn,
+.mode-start-btn {
+  background: var(--accent);
+  color: #f7fbf7;
+}
+
+.secondary-btn {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+.text-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 999px;
+  min-height: 40px;
+  padding: 8px 12px;
+}
+
+.primary-btn:focus-visible,
+.secondary-btn:focus-visible,
+.mode-start-btn:focus-visible,
+.text-btn:focus-visible,
+.word-card:focus-visible,
+.choice-card:focus-visible,
+input[type="checkbox"]:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.session-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.mode-list {
+  display: grid;
+  gap: 14px;
+}
+
+.mode-card {
+  background: var(--surface-soft);
+  border: 1px solid #cad7c4;
+  border-radius: var(--radius-medium);
+  padding: 14px;
+}
+
+.mode-name {
+  margin-bottom: 4px;
+}
+
+.mode-description {
+  margin: 0 0 10px;
+}
+
+.settings-group {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.98rem;
+}
+
+.setting-row input {
+  width: 18px;
+  height: 18px;
+  accent-color: #4f7a57;
+}
+
+.setting-select {
+  min-height: 40px;
+  border-radius: 10px;
+  border: 1px solid #bfd0b8;
+  background: #f8fbf4;
+  color: var(--ink);
+  font: inherit;
+  padding: 6px 10px;
+}
+
+.word-card {
+  margin-top: 10px;
+  background: linear-gradient(180deg, #f7f8f3, #eef2e8);
+  border: 2px solid #cfd8c3;
+  border-radius: var(--radius-medium);
+  min-height: 300px;
+  display: grid;
+  place-items: center;
+  padding: 16px 14px;
+  cursor: pointer;
+}
+
+.word-card svg {
+  width: min(400px, 84vw);
+  height: auto;
+}
+
+.choice-card svg {
+  width: min(230px, 58vw);
+  height: auto;
+}
+
+.word-meta {
+  margin-top: 10px;
+}
+
+.reinforcement {
+  margin: 0;
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.matching-prompt {
+  text-align: center;
+  font-size: 1.15rem;
+  margin: 8px 0 0;
+}
+
+.matching-controls {
+  margin-top: 10px;
+}
+
+.choice-grid {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.choice-card {
+  border: 2px solid #d2dbc9;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #f8faf4, #eef3e8);
+  min-height: 220px;
+  padding: 8px 8px 10px;
+  cursor: pointer;
+  font: inherit;
+  color: var(--ink);
+}
+
+.choice-label {
+  display: block;
+  margin-top: 4px;
+  font-weight: 700;
+  font-size: 1rem;
+  text-align: center;
+}
+
+.choice-card.correct {
+  border-color: #7ca77f;
+  background: #edf6ea;
+}
+
+.choice-card.inactive {
+  opacity: 0.62;
+}
+
+.feedback {
+  text-align: center;
+  min-height: 1.5em;
+  margin: 14px 0 8px;
+}
+
+.dot-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  background: #ced8c6;
+}
+
+.dot.active {
+  background: var(--accent);
+}
+
+@media (max-width: 720px) {
+  .choice-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .choice-card {
+    min-height: 180px;
+  }
+
+  .choice-card svg {
+    width: min(260px, 72vw);
+  }
+}
+
+@media (max-width: 560px) {
+  .word-card {
+    min-height: 260px;
+  }
+
+  .primary-btn,
+  .secondary-btn,
+  .mode-start-btn {
+    width: 100%;
+  }
+
+  .session-top {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .text-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .panel,
+  .word-card,
+  .primary-btn,
+  .secondary-btn,
+  .mode-start-btn,
+  .choice-card {
+    transition: transform 160ms ease, background-color 160ms ease, border-color 160ms ease, opacity 160ms ease;
+  }
+
+  .primary-btn:hover,
+  .secondary-btn:hover,
+  .mode-start-btn:hover,
+  .choice-card:hover {
+    transform: translateY(-1px);
+  }
+
+  .word-card:active,
+  .choice-card:active {
+    transform: scale(0.995);
+  }
+}
